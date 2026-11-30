@@ -107,3 +107,5 @@
 ## Наиболее используемые
 
 `GET /Tasks`, `POST /Tasks`, `GET /Tasks/{taskID}`, `PATCH /Tasks/{taskID}`, `POST /TaskStagingHistory`, `GET /Tasks/{taskID}/stages/next`, `POST /CompletedWorks` — расшифровка в [overview.md](../overview.md).
+
+⚠ `GET /Tasks/{taskID}/changes?tab=Main&section=Main` — список записей по возрастанию `occured`/`sortOrder`; у записи `previousSnapshot`, `currentSnapshot` (полная карточка Main: `WorkType`, `Company`, `Asset` … с ключами в PascalCase) и `diff` (`{поле: [было, стало]}`). Пустое поле в снимке не `null` — ключа нет. Смена компании заявки сбрасывает вид работ: запись Main/Main с `diff.WorkType = [{ID, Name}, null]` рядом с `diff.Company` (2026-11-30, тенант 206).
