@@ -77,6 +77,10 @@
 
 ⚠ `GET /Tasks/{taskID}/conversations` принимает `isExternal=true|false` — в swagger параметра нет, но фильтр работает; пусто — `204`. `id` сообщения — **локальный** номер в чате заявки (1..N), не глобальный. Число сообщений без вычитки — `HEAD /Tasks/{taskID}/conversations` → `Content-Range: items=0-0/N` (2026-10-12, 2026-10-15, тенант 192).
 
+⚠ Счётчик `id` сообщений общий для внешнего и внутреннего чата заявки: `GET /Tasks/{taskID}/conversations` без `isExternal` отдаёт оба, элемент — `author, created, delivery, id, isExternal, message, read`, `author` — `{id, tenantMemberID, isTechnician, isCustomer, firstName, lastName, middleName}`. Сообщения, записанные через API, подписаны сервисным пользователем (`author.id` = `userID` из `GET /ADM/Users/this/profile`) (2026-11-30, тенант 1).
+
+⚠ Компания заявки меняется `PATCH /Tasks/{taskID}` телом `[{"field": "CompanyID", "value": …}]`; форма `op`/`path` отвечает `500` (2026-11-30, тенант 1).
+
 ⚠ `id` выполненной работы в `completedWorks` заявки — тоже локальный. `GET /Tasks/{taskID}/completedWorks/materials` — словарь по `completedWorkID`, `Range` игнорирует (`200` без `Content-Range`). Вложения работ — только `GET /Tasks/{taskID}/completedWorks/attachments`, в «Файлах» заявки их нет (2026-10-15, тенант 192).
 
 ⚠ `GET /Tasks/{taskID}/checkLists/{taskCheckListID}/results/v2`: у нетронутого пункта `isChecked: false`, `value: []` — `null` («не обработан» по схеме) не встретился ни разу на 842 пунктах; «не трогали» и «сняли флажок» не различить (2026-10-06, тенант 1).

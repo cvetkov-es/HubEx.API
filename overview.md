@@ -154,6 +154,8 @@ POST {BASE_URL}/AUTHZ/AccessTokens  body: {"serviceToken": "..."}  ->  access_to
 |------|--------|-----------|
 | [MSG](endpoints/MSG.md) | Messaging | Триггеры уведомлений, шаблоны сообщений, почтовые ящики, правила рассылки, push-уведомления |
 
+⚠ Вебхук (`POST /MSG/Webhooks`) шлёт тело одной формы для всех событий: `TenantID, TaskID, AssetID, TaskConversationID, TenantMemberID, AccountID, UserID, CompanyID, EventID, TaskStageID, TaskCheckListID, TaskTypeID, LastLsn` (неприменимое — `null`); `UserID` — автор действия. Событие 15 «Создано сообщение по заявке» приходит на сообщения ОБОИХ чатов, признака чата в теле нет — `TaskConversationID` (номер сообщения) и чтение `GET /WORK/Tasks/{taskID}/conversations`; события 45/46 на сообщения, записанные через API, не приходят. Событие 4 «Заявка изменена» приходит при смене компании заявки, `CompanyID` — в теле (2026-11-30, тенант 1).
+
 ### Отчёты и экспорт
 | Сервис | Модуль | Что внутри |
 |------|--------|-----------|
