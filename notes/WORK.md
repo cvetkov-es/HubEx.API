@@ -100,6 +100,8 @@
 
 ⚠ `GET /Tasks/{taskID}/completedWorks/{id}` отдаёт **объект** выполненной работы (не массив, вопреки схеме), несуществующая работа — `204` без тела, не `500` (2026-11-24, тенант 1).
 
+⚠ `GET /Tasks/{taskID}/completedWorks/{completedWorkID}/attributes` — массив по полю на каждое доп.поле выполненной работы, в том числе незаполненное: `{taskID, completedWorkID, attribute: {id, name}, selectionMode, values: [], attributeType}`; номер поля — `attribute.id`, значения — массив `values`, у незаполненного он пустой (`[]`), ключ не пропадает. Полную первую страницу отдаёт с `206` (2026-12-10, тенант 224, боевой лог; заполненное значение в ответе не наблюдалось).
+
 ⚠ `POST /CompletedWorks` без `MaintainedAssetID` — `500 UnableToResolve` («Cannot insert the value NULL into column 'MaintainedAssetID'»), работа не создаётся: поле обязательно, хотя в схеме нет. `POST /Tasks` с объектом, который не опубликован, — `409 AssetNotPublished` (2026-11-24, тенант 1).
 
 ⚠ `PUT /Tasks/completedWorks/materials` по строке `(materialID, warehouseID, inventoryID)`, которая уже есть, **задаёт** количество (2 → 5 → 3), а не прибавляет; `202`, `consumed` строки обновляется. `POST` той же тройки — `204` без изменений: количество не прибавляется и не меняется, ошибки нет. `DELETE` строки — `202`, у выполненной работы без материалов `GET …/completedWorks/materials` — `204`. `GET …/completedWorks/{id}/materials` отдаёт строки без `markingCodesInfo`, `GET …/completedWorks/materials` — с `markingCodesInfo.scannedCount` (2026-11-24, тенант 1).
