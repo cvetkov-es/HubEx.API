@@ -9,4 +9,6 @@
 
 ⚠ Автопереход по таймауту (`timeoutSeconds` у перехода в `GET /TaskStageLinks`) в истории заявки записан от пользователя 1, `applicationID: 3` — см. [notes/WORK.md](WORK.md).
 
+⚠ Обязательность доп.полей и компонентов на стадии — не требование стадии (`GET /Requirements/requirements` знает только исполнителя, чек-листы, акт и QR), а уровень доступа: `GET /TaskStageComponents/availability?roleID=…&taskStageID=…` отдаёт `attributes[]` и `components[]` с `availability.capabilityID` по ролям и типам заявок. Справочник уровней — `GET /ADM/Capabilities`: 1 `RO`, 2 `RW`, 3 `RWM` «Чтение и обязательная запись», 4 `RWE`, 5 `RWME` «Чтение и обязательная эксклюзивная запись». Без `roleID` — `409 ParameterOutOfRange`. Смену стадии обязательность не останавливает — см. [notes/WORK.md](WORK.md) (2026-12-22, тенант 151).
+
 ⚠ `GET /TaskStages/{id}` — одиночный объект `{id, name, color, messageTriggerCount, taskViewTemplate{id, name}, isShowTechnicianOnMap, action?{id, name}}`; `action` есть только у стадии с действием (стадия закрытия — `{id: 6, name: "Закрыть заявку"}`), у прочих ключа нет (2026-11-23, тенант 206, ответы в исполнениях n8n).
