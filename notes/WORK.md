@@ -125,6 +125,14 @@
 
 ⚠ `DELETE` строки материала снимает её коды (мягко: на первом чтении через 0,7 с `GET /Tasks/{id}/marking-codes` — `204`; чтение сразу после `DELETE` ещё показало коды — наблюдалось один раз). Возврат строки `POST` коды не возвращает, повторный `POST` кода — `action: UPDATE`. `DELETE /Tasks/{id}/completedWorks/marking-codes` — `200 {taskID, deletedCount}`, когда кодов нет — `204` без тела. Адресное удаление `DELETE …/materials/marking-codes` и `…/materials/{materialID}/marking-codes` (тело — `codes[]`, `warehouseID`, `inventoryID`) — `200`, `deleted[]` и `notFound[]` (несуществующий код не ошибка) (2026-11-24, тенант 1).
 
+⚠ Новый тип заявки (`POST /WORK/TaskTypes`) недоступен, пока не привязан к участку: `POST /WORK/Tasks` → `403 AccessDenied "Указанный тип заявки"`. Привязка — `PUT /WORK/TaskTypeDistrict` `[{taskTypeID, data:[districtID]}]` (`202`); по удалённому типу — `409 TaskTypeDeleted`. Без маршрута (`POST /WORK/TaskTypeRoutes`) при готовых переходах — `500 InvalidConfiguration "Невалидная конфигурация для TaskStage"`; маршрута без переходов для создания достаточно, переходы нужны только для хода по стадиям. Маршрут удаляется `DELETE /WORK/TaskTypeRoutes/{taskTypeID}` (id — номер типа; `202`, физически) (2026-12-21, тенант 1).
+
+⚠ `POST /WORK/TaskTypes` без `relatedToAnyWorkType=false` привязывает тип ко всем видам работ тенанта; `POST /WORK/WorkTypes` без `relatedToAnyTaskType=false` — вид работ ко всем типам. К объектам вид работ по умолчанию не привязывается. Тип заявки: имя длиннее 32 символов молча обрезается (не 64, как в колонке), вид работ — 512 (2026-12-21, тенант 1).
+
+⚠ `POST /WORK/Tasks` с `workTypeID` без объекта: `409 InvalidData "Неверные данные: WorkType"`, пока вид работ не опубликован (`PUT /WORK/WorkTypes/{id}/publish`) и привязан к типу; после — `201` (2026-12-21, тенант 1).
+
+⚠ Стамп: `POST /WORK/WorkTypes` и `/WORK/TaskTypes` повтор — `409` с телом `[id]`; `POST /WORK/TaskTypeRoutes` и `/WORK/TaskTypes/{id}/workTypes` — `409` без тела (с `X-Suppress-Conflict` — `200`). `DELETE` типа, вида работ с живыми заявками — `202`; повтор — `409 AlreadyDone`; `GET /WORK/WorkTypes/{id}` удалённого — `200` без `deleted` (2026-12-21, тенант 1).
+
 ## Наиболее используемые
 
 `GET /Tasks`, `POST /Tasks`, `GET /Tasks/{taskID}`, `PATCH /Tasks/{taskID}`, `POST /TaskStagingHistory`, `GET /Tasks/{taskID}/stages/next`, `POST /CompletedWorks` — расшифровка в [overview.md](../overview.md).
