@@ -9,12 +9,13 @@ Base: `{BASE_URL}/EXPORT`
 
 **Оглавление**
 
-- Assets — строки 19–25
-- Companies — строки 27–29
-- MaterialConsumption — строки 31–33
-- Materials — строки 35–39
-- Tasks — строки 41–53
-- Users — строки 55–57
+- Assets — строки 20–26
+- Companies — строки 28–30
+- Export — строки 32–38
+- MaterialConsumption — строки 40–42
+- Materials — строки 44–48
+- Tasks — строки 50–62
+- Users — строки 64–66
 
 ## Assets
 - `GET /Assets` — Экспортирует список объектов с учетом указанных фильтров · коды: 200 · примеры
@@ -27,6 +28,14 @@ Base: `{BASE_URL}/EXPORT`
 ## Companies
 - `GET /Companies` — Экспортирует список компаний с учетом указанных фильтров · коды: 200 · примеры
   ← query: searchText?:str, noData?:bool, erpID?:str
+
+## Export
+- `GET /Export/archives/{downloadToken}` — Скачивает готовый архив экспорта по подписанному токену из `publicUrl`. · коды: 200, 404, 502 · примеры
+  ← path: downloadToken:str
+- `GET /Export/requests` — Возвращает список асинхронных запросов экспорта текущего пользователя. · paginated · коды: 200, 204, 206 · примеры
+  ← query: status?:int → ExportRequestStatusResult[]
+- `GET /Export/requests/{requestId}` — Возвращает статус асинхронного запроса экспорта. · коды: 200, 204 · примеры
+  ← path: requestId:int → ExportRequestStatusResult
 
 ## MaterialConsumption
 - `GET /MaterialConsumption` — Экспортирует список расходов материалов · коды: 200 · примеры

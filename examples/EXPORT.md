@@ -74,6 +74,46 @@ Content-Type: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
 - 401 Unauthorized: отсутствует или некорректен Bearer-токен.
 - 403 Forbidden: недостаточно прав `CompaniesExport`.
 
+## Export
+
+### `GET /Export/archives/{downloadToken}`
+
+## Пример запроса:
+`GET /Export/archives/{downloadToken}`
+            
+Токен выдаётся в `publicUrl` (например в email-уведомлении). Эндпоинт доступен без авторизации.
+            
+## Негативные сценарии:
+- 404 Not Found: токен недействителен, запрос не найден, не завершён или срок хранения архива истёк.
+- 502 Bad Gateway: storage недоступен при проксировании загрузки.
+
+### `GET /Export/requests`
+
+## Пример запроса:
+`GET /Export/requests?status=0&status=1&offset=0&fetch=20`
+            
+Пагинация поддерживается через `[AllowRangeQuery]` (query `offset`/`fetch` или заголовок `Range`).
+Без диапазона возвращаются все запросы текущего tenant member.
+Формат элементов списка — см. HubEx.Service.EXPORT.Api.Results.ExportRequestStatusResult.
+            
+При диапазонном запросе возвращается `206 Partial Content`, общее количество — в заголовке `Content-Range`.
+            
+## Негативные сценарии:
+- 401 Unauthorized: отсутствует или некорректен Bearer-токен.
+- 403 Forbidden: недостаточно прав `TasksExport`.
+
+### `GET /Export/requests/{requestId}`
+
+## Пример запроса:
+`GET /Export/requests/305`
+            
+Формат ответа — см. HubEx.Service.EXPORT.Api.Results.ExportRequestStatusResult.
+            
+## Негативные сценарии:
+- 204 No Content: запрос не найден или создан другим пользователем.
+- 401 Unauthorized: отсутствует или некорректен Bearer-токен.
+- 403 Forbidden: недостаточно прав `TasksExport`.
+
 ## MaterialConsumption
 
 ### `GET /MaterialConsumption`

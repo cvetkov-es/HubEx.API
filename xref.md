@@ -212,7 +212,7 @@
 - [ADM · GET /Roles/{roleID}/applications](endpoints/ADM.md) → ADM:map<RRAListResult>
 - [AUTH · GET /Accounts/this/applications](endpoints/AUTH.md) → AUTH:ApplicationListResult[]
 - [COMMON · GET /Applications](endpoints/COMMON.md) → COMMON:map<ApplicationResult>
-- [UI · GET /UserViews/Users/{userID}/Applications/{applicationID}/{code}](endpoints/UI.md) → UI:ProjectionsUITaskViewProjection
+- [UI · GET /UserViews/Users/{userID}/Applications/{applicationID}/{code}](endpoints/UI.md) → UI:TaskViewProjection
 
 ### appointments
 
@@ -223,6 +223,10 @@
 - [PMP · GET /Schedules/{scheduleID}/appointments/assign](endpoints/PMP.md) → PMP:map<ScheduleAppointmentAssignListResult>
 - [PMP · GET /Schedules/{scheduleID}/appointments](endpoints/PMP.md) → PMP:RSAListResult[]
 - [PMP · HEAD /ScheduledTasks/appointments](endpoints/PMP.md)
+
+### archives
+
+- [EXPORT · GET /Export/archives/{downloadToken}](endpoints/EXPORT.md)
 
 ### articles
 
@@ -335,15 +339,15 @@
 - [WH · GET /Materials/{materialID}/attachments/{attachmentID}](endpoints/WH.md)
 - [WH · GET /Materials/{materialID}/attachments](endpoints/WH.md) → WH:map<ResultsMaterialAttachmentsMaterialAttachmentListResult>
 - [WORK · GET /Tasks/{taskID}/attachments/{attachmentID}](endpoints/WORK.md)
-- [WORK · GET /Tasks/{taskID}/attachments](endpoints/WORK.md) → WORK:map<Common.ListAttachmentResult>
-- [WORK · GET /Tasks/{taskID}/checkLists/{taskCheckListID}/results/attachments](endpoints/WORK.md) → WORK:map<Common.ListAttachmentResult>
+- [WORK · GET /Tasks/{taskID}/attachments](endpoints/WORK.md) → WORK:map<RCListAttachmentResult>
+- [WORK · GET /Tasks/{taskID}/checkLists/{taskCheckListID}/results/attachments](endpoints/WORK.md) → WORK:map<RCListAttachmentResult>
 - [WORK · GET /Tasks/{taskID}/checkLists/{taskCheckListID}/results/{taskCheckListResultID}/attachments/{attachmentID}](endpoints/WORK.md)
-- [WORK · GET /Tasks/{taskID}/checkLists/{taskCheckListID}/results/{taskCheckListResultID}/attachments](endpoints/WORK.md) → WORK:map<Common.ListAttachmentResult>
+- [WORK · GET /Tasks/{taskID}/checkLists/{taskCheckListID}/results/{taskCheckListResultID}/attachments](endpoints/WORK.md) → WORK:map<RCListAttachmentResult>
 - [WORK · GET /Tasks/{taskID}/completedWorks/attachments](endpoints/WORK.md) → WORK:ListAttachmentForCompletedWorkResult[]
 - [WORK · GET /Tasks/{taskID}/completedWorks/{completedWorkID}/attachments/{attachmentID}](endpoints/WORK.md)
 - [WORK · GET /Tasks/{taskID}/completedWorks/{completedWorkID}/attachments](endpoints/WORK.md) → WORK:ListAttachmentForCompletedWorkResult[]
-- [WORK · GET /Tasks/{taskID}/completedWorks/{completedWorkID}/attributes/attachments](endpoints/WORK.md) → WORK:map<CompletedWorkAttributeAttachment.ListAttachmentResult[]>
-- [WORK · GET /Tasks/{taskID}/completedWorks/{completedWorkID}/attributes/{attributeID}/attachments](endpoints/WORK.md) → WORK:map<CompletedWorkAttributeAttachment.ListAttachmentResult[]>
+- [WORK · GET /Tasks/{taskID}/completedWorks/{completedWorkID}/attributes/attachments](endpoints/WORK.md) → WORK:map<RCWAAListAttachmentResult[]>
+- [WORK · GET /Tasks/{taskID}/completedWorks/{completedWorkID}/attributes/{attributeID}/attachments](endpoints/WORK.md) → WORK:map<RCWAAListAttachmentResult[]>
 - [WORK · GET /Tasks/{taskID}/conversations/{taskConversationID}/attachments/{attachmentID}](endpoints/WORK.md)
 
 ### attributes
@@ -361,7 +365,7 @@
 - [SC · GET /ServiceContract/{contractID}/attributes](endpoints/SC.md) → SC:ContractAttributeResult[]
 - [SLA · GET /Attributes](endpoints/SLA.md) → SLA:map<ResultsAttributesListResult>
 - [SLA · GET /DeadlineRules/{deadlineRuleID}/attributes](endpoints/SLA.md) → SLA:map<int[]>
-- [UI · GET /LayoutTemplates/{id}/Attributes](endpoints/UI.md) → UI:ApiDtoAttributeDto[]
+- [UI · GET /LayoutTemplates/{id}/Attributes](endpoints/UI.md) → UI:AttributeDto[]
 - [WORK · GET /Tasks/{taskID}/attributes](endpoints/WORK.md) → WORK:AttributeResult[]
 - [WORK · GET /Tasks/{taskID}/completedWorks/attributes](endpoints/WORK.md) → WORK:CompletedWorkAttributeResult[]
 - [WORK · GET /Tasks/{taskID}/completedWorks/{completedWorkID}/attributes](endpoints/WORK.md) → WORK:CompletedWorkAttributeResult[]
@@ -402,7 +406,7 @@
 
 ### bytype
 
-- [UI · GET /LayoutTemplates/bytype/{id}](endpoints/UI.md) → UI:ApiDtoLayoutTemplateDto
+- [UI · GET /LayoutTemplates/bytype/{id}](endpoints/UI.md) → UI:LayoutTemplateDto
 
 ### capabilities
 
@@ -415,10 +419,10 @@
 ### checklists
 
 - [ES · GET /Assets/{assetID}/checkLists](endpoints/ES.md) → ES:map<ResultsAssetCheckListsGetResult[]>
-- [WORK · GET /CheckLists/{id}](endpoints/WORK.md) → WORK:map<CheckLists.GetResult>
-- [WORK · GET /CheckLists](endpoints/WORK.md) → WORK:map<CheckLists.ListResult>
+- [WORK · GET /CheckLists/{id}](endpoints/WORK.md) → WORK:map<RCLGetResult>
+- [WORK · GET /CheckLists](endpoints/WORK.md) → WORK:map<RCLListResult>
 - [WORK · GET /Tasks/{taskID}/checkLists](endpoints/WORK.md) → WORK:map<TaskCheckListResult>
-- [WORK · GET /WorkTypes/{workTypeID}/checkLists](endpoints/WORK.md) → WORK:map<CheckLists.GetResult[]>
+- [WORK · GET /WorkTypes/{workTypeID}/checkLists](endpoints/WORK.md) → WORK:map<RCLGetResult[]>
 
 ### companies
 
@@ -454,8 +458,8 @@
 
 ### components
 
-- [UI · GET /Components](endpoints/UI.md) → UI:map<ResultsBaseComponentResult>
-- [UI · GET /LayoutTemplates/{id}/Components](endpoints/UI.md) → UI:ApiDtoComponentDto[]
+- [UI · GET /Components](endpoints/UI.md) → UI:map<ComponentResult>
+- [UI · GET /LayoutTemplates/{id}/Components](endpoints/UI.md) → UI:ComponentDto[]
 
 ### contacts
 
@@ -466,8 +470,8 @@
 - [ES · GET /Companies/{companyID}/contacts/{contactID}](endpoints/ES.md) → ES:ResultsCompanyContactsGetResult
 - [ES · GET /Companies/{companyID}/contacts](endpoints/ES.md) → ES:map<ResultsCompanyContactsListResult>
 - [SC · GET /ServiceContract/{contractID}/contacts](endpoints/SC.md) → SC:map<ContactResultBase>
-- [WORK · GET /Tasks/{taskID}/contacts/{contactID}](endpoints/WORK.md) → WORK:TaskContacts.GetResult
-- [WORK · GET /Tasks/{taskID}/contacts](endpoints/WORK.md) → WORK:map<TaskContacts.ListResult>
+- [WORK · GET /Tasks/{taskID}/contacts/{contactID}](endpoints/WORK.md) → WORK:RTCGetResult
+- [WORK · GET /Tasks/{taskID}/contacts](endpoints/WORK.md) → WORK:map<RTCListResult>
 
 ### content
 
@@ -567,7 +571,11 @@
 
 ### filters
 
-- [UI · GET /Filters](endpoints/UI.md) → UI:EntitiesUIUserFilterFavouriteEntity[]
+- [UI · GET /Filters](endpoints/UI.md) → UI:UserFilterFavouriteEntity[]
+
+### flags
+
+- [ONBRD · GET /onboarding/flags](endpoints/ONBRD.md) → ONBRD:OnboardingConfigDto
 
 ### frequencytypes
 
@@ -583,7 +591,7 @@
 
 ### groupby
 
-- [WORK · GET /Tasks/groupBy/geoHash](endpoints/WORK.md) → WORK:TaskGroupByResult<ClusterResult>[]
+- [WORK · GET /Tasks/groupBy/geoHash](endpoints/WORK.md) → WORK:TaskGroupByResultOfClusterResult[]
 
 ### image
 
@@ -616,9 +624,9 @@
 
 ### layouttemplates
 
-- [UI · GET /LayoutTemplates/default](endpoints/UI.md) → UI:ApiDtoLayoutTemplateDto
-- [UI · GET /LayoutTemplates/{id}](endpoints/UI.md) → UI:ApiDtoLayoutTemplateDto
-- [UI · GET /LayoutTemplates](endpoints/UI.md) → UI:ApiDtoLayoutTemplateDto[]
+- [UI · GET /LayoutTemplates/default](endpoints/UI.md) → UI:LayoutTemplateDto
+- [UI · GET /LayoutTemplates/{id}](endpoints/UI.md) → UI:LayoutTemplateDto
+- [UI · GET /LayoutTemplates](endpoints/UI.md) → UI:LayoutTemplateDto[]
 
 ### licenses
 
@@ -664,10 +672,10 @@
 - [WH · GET /Materials/{id}](endpoints/WH.md) → WH:ResultsMaterialsMaterialResult
 - [WH · GET /Materials/{required}](endpoints/WH.md) → WH:ResultsMaterialsListRequiredResult[]
 - [WH · GET /Materials](endpoints/WH.md) → WH:ResultsMaterialsListResult[]
-- [WH · HEAD /Materials](endpoints/WH.md) → WH:map<ResultsMaterialsMaterialListResult>
+- [WH · HEAD /Materials](endpoints/WH.md)
 - [WORK · GET /Tasks/{taskID}/completedWorks/materials](endpoints/WORK.md) → WORK:map<CompletedWorkMaterialResult>
 - [WORK · GET /Tasks/{taskID}/completedWorks/{completedWorkID}/materials](endpoints/WORK.md) → WORK:CompletedWorkMaterialResult
-- [WORK · GET /Tasks/{taskID}/materials](endpoints/WORK.md) → WORK:map<TaskMaterials.ListResult>
+- [WORK · GET /Tasks/{taskID}/materials](endpoints/WORK.md) → WORK:map<RTMListResult>
 
 ### measurementunits
 
@@ -711,6 +719,10 @@
 
 - [WH · GET /NumberSequences/{documentTypeId}](endpoints/WH.md) → WH:ResultsNumberSequencesNumberSequenceResult
 - [WH · GET /NumberSequences](endpoints/WH.md) → WH:ResultsNumberSequencesNumberSequenceResult[]
+
+### onboarding
+
+- [ONBRD · GET /onboarding/status](endpoints/ONBRD.md) → ONBRD:UserOnboardingConfigDto[]
 
 ### onshift
 
@@ -830,7 +842,12 @@
 
 ### requestmethods
 
-- [WORK · GET /RequestMethods](endpoints/WORK.md) → WORK:map<RequestMethods.ListResult>
+- [WORK · GET /RequestMethods](endpoints/WORK.md) → WORK:map<RRMListResult>
+
+### requests
+
+- [EXPORT · GET /Export/requests/{requestId}](endpoints/EXPORT.md) → EXPORT:ExportRequestStatusResult
+- [EXPORT · GET /Export/requests](endpoints/EXPORT.md) → EXPORT:ExportRequestStatusResult[]
 
 ### requirements
 
@@ -839,7 +856,7 @@
 
 ### resources
 
-- [UI · GET /Resources](endpoints/UI.md) → UI:map<IdCodeNameResultOfByte>
+- [UI · GET /Resources](endpoints/UI.md) → UI:map<IdCodeNameResultOfInt>
 
 ### results
 
@@ -910,8 +927,8 @@
 
 ### subsystemview
 
-- [UI · GET /SubsystemView/{subsystemID}](endpoints/UI.md) → UI:ProjectionsUISubsystemViewProjection[]
-- [UI · GET /SubsystemView](endpoints/UI.md) → UI:ProjectionsUISubsystemViewProjection[]
+- [UI · GET /SubsystemView/{subsystemID}](endpoints/UI.md) → UI:SubsystemViewProjection[]
+- [UI · GET /SubsystemView](endpoints/UI.md) → UI:SubsystemViewProjection[]
 
 ### systempermissionuitags
 
@@ -930,8 +947,8 @@
 
 ### taskactualities
 
-- [WORK · GET /TaskActualities/{id}](endpoints/WORK.md) → WORK:TaskActualities.ListResult
-- [WORK · GET /TaskActualities](endpoints/WORK.md) → WORK:map<TaskActualities.ListResult>
+- [WORK · GET /TaskActualities/{id}](endpoints/WORK.md) → WORK:RTAListResult
+- [WORK · GET /TaskActualities](endpoints/WORK.md) → WORK:map<RTAListResult>
 
 ### taskattributes
 
@@ -955,7 +972,7 @@
 
 ### taskorderby
 
-- [WORK · GET /TaskOrderBy](endpoints/WORK.md) → WORK:map<TaskOrderBy.ListResult>
+- [WORK · GET /TaskOrderBy](endpoints/WORK.md) → WORK:map<RTOBListResult>
 
 ### taskratings
 
@@ -972,7 +989,7 @@
 - [WORK · GET /Tasks/{taskID}/checkCompanyCodeUsed](endpoints/WORK.md) → WORK:bool
 - [WORK · GET /Tasks/{taskID}/meta](endpoints/WORK.md) → WORK:TaskTypeFormMetadataResult
 - [WORK · GET /Tasks/{taskID}](endpoints/WORK.md) → WORK:DetailedInfoResult
-- [WORK · GET /Tasks](endpoints/WORK.md) → WORK:map<Tasks.ListResult>
+- [WORK · GET /Tasks](endpoints/WORK.md) → WORK:map<RTListResult>
 - [WORK · HEAD /Tasks](endpoints/WORK.md)
 
 ### tasksbyassets
@@ -1011,8 +1028,8 @@
 
 ### taskstatuses
 
-- [WORK · GET /TaskStatuses/{id}](endpoints/WORK.md) → WORK:TaskStatuses.ListResult
-- [WORK · GET /TaskStatuses](endpoints/WORK.md) → WORK:map<TaskStatuses.ListResult>
+- [WORK · GET /TaskStatuses/{id}](endpoints/WORK.md) → WORK:RTSListResult
+- [WORK · GET /TaskStatuses](endpoints/WORK.md) → WORK:map<RTSListResult>
 
 ### tasktemplates
 
@@ -1020,20 +1037,20 @@
 - [WORK · GET /TaskTemplates/download](endpoints/WORK.md)
 - [WORK · GET /TaskTemplates/{id}/download](endpoints/WORK.md)
 - [WORK · GET /TaskTemplates/{id}/public](endpoints/WORK.md) → WORK:GetPublicResult
-- [WORK · GET /TaskTemplates/{id}](endpoints/WORK.md) → WORK:TaskTemplates.GetResult
-- [WORK · GET /TaskTemplates](endpoints/WORK.md) → WORK:map<TaskTemplates.ListResult>
+- [WORK · GET /TaskTemplates/{id}](endpoints/WORK.md) → WORK:RTaskTemplatesGetResult
+- [WORK · GET /TaskTemplates](endpoints/WORK.md) → WORK:map<RTaskTemplatesListResult>
 - [WORK · HEAD /TaskTemplates](endpoints/WORK.md)
 
 ### tasktypes
 
-- [UI · GET /LayoutTemplates/{id}/taskTypes](endpoints/UI.md) → UI:ApiDtoLayoutTaskTypeDto[]
-- [WORK · GET /TaskTypes/{id}](endpoints/WORK.md) → WORK:TaskTypes.ListResult
-- [WORK · GET /TaskTypes](endpoints/WORK.md) → WORK:map<TaskTypes.ListResult>
-- [WORK · GET /WorkTypes/{id}/taskTypes](endpoints/WORK.md) → WORK:IdNameEntity<Byte>[]
+- [UI · GET /LayoutTemplates/{id}/taskTypes](endpoints/UI.md) → UI:LayoutTaskTypeDto[]
+- [WORK · GET /TaskTypes/{id}](endpoints/WORK.md) → WORK:RTaskTypesListResult
+- [WORK · GET /TaskTypes](endpoints/WORK.md) → WORK:map<RTaskTypesListResult>
+- [WORK · GET /WorkTypes/{id}/taskTypes](endpoints/WORK.md) → WORK:IdNameEntityOfByte[]
 
 ### taskviewtemplate
 
-- [UI · GET /TaskViewTemplate](endpoints/UI.md) → UI:map<ResultsTaskViewTemplatesTaskViewTemplateResult>
+- [UI · GET /TaskViewTemplate](endpoints/UI.md) → UI:map<TaskViewTemplateResult>
 
 ### technicians
 
@@ -1042,8 +1059,8 @@
 
 ### templatequickresponse
 
-- [WORK · GET /TemplateQuickResponse/{id}](endpoints/WORK.md) → WORK:TemplateQuickResponse.GetResult
-- [WORK · GET /TemplateQuickResponse](endpoints/WORK.md) → WORK:map<TemplateQuickResponse.ListResult>
+- [WORK · GET /TemplateQuickResponse/{id}](endpoints/WORK.md) → WORK:RTQRGetResult
+- [WORK · GET /TemplateQuickResponse](endpoints/WORK.md) → WORK:map<RTQRListResult>
 
 ### templates
 
@@ -1111,7 +1128,7 @@
 - [ADM · GET /Users](endpoints/ADM.md) → ADM:map<RUUserResult>
 - [ADM · HEAD /Users](endpoints/ADM.md)
 - [EXPORT · GET /Users](endpoints/EXPORT.md)
-- [UI · GET /UserViews/Users/{id}](endpoints/UI.md) → UI:ProjectionsUITaskViewProjection[]
+- [UI · GET /UserViews/Users/{id}](endpoints/UI.md) → UI:TaskViewProjection[]
 - [WH · GET /Warehouses/{id}/users](endpoints/WH.md) → WH:ResultsWarehouseUsersWarehouseUserListResult[]
 
 ### usertemplates
@@ -1138,7 +1155,7 @@
 
 ### watchlists
 
-- [WORK · GET /Tasks/{taskID}/watchLists](endpoints/WORK.md) → WORK:TaskWatchLists.ListResult[]
+- [WORK · GET /Tasks/{taskID}/watchLists](endpoints/WORK.md) → WORK:RTWLListResult[]
 
 ### webhooks
 
@@ -1161,9 +1178,9 @@
 - [ES · GET /AssetTypes/{id}/workTypes](endpoints/ES.md) → ES:map<str>
 - [ES · GET /Assets/{assetID}/workTypes](endpoints/ES.md) → ES:map<ResultsAssetsAssetWorkTypeResult>
 - [PA · GET /Users/{userID}/workTypes](endpoints/PA.md) → PA:map<WorkTypesListResult[]>
-- [WORK · GET /TaskTypes/{id}/workTypes](endpoints/WORK.md) → WORK:IdNameEntity<Int16>[]
-- [WORK · GET /WorkTypes/{id}](endpoints/WORK.md) → WORK:WorkTypes.GetResult
-- [WORK · GET /WorkTypes/{parentWorkTypeID}/workTypes/all](endpoints/WORK.md) → WORK:map<WorkTypes.ListResult>
-- [WORK · GET /WorkTypes/{parentWorkTypeID}/workTypes](endpoints/WORK.md) → WORK:map<WorkTypes.ListResult>
-- [WORK · GET /WorkTypes](endpoints/WORK.md) → WORK:map<WorkTypes.ListResult>
+- [WORK · GET /TaskTypes/{id}/workTypes](endpoints/WORK.md) → WORK:IdNameEntityOfShort[]
+- [WORK · GET /WorkTypes/{id}](endpoints/WORK.md) → WORK:RWTGetResult
+- [WORK · GET /WorkTypes/{parentWorkTypeID}/workTypes/all](endpoints/WORK.md) → WORK:map<RWTListResult>
+- [WORK · GET /WorkTypes/{parentWorkTypeID}/workTypes](endpoints/WORK.md) → WORK:map<RWTListResult>
+- [WORK · GET /WorkTypes](endpoints/WORK.md) → WORK:map<RWTListResult>
 

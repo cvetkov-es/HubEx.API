@@ -170,6 +170,199 @@
 - 401 Unauthorized: отсутствует или некорректен Bearer-токен.
 - 403 Forbidden: недостаточно прав `IssueList`.
 
+## Materials
+
+### `GET /Materials`
+
+## Пример запроса:
+`GET /Materials?hideZeroStock=true&searchText=кронштейн`
+            
+## Пример успешного ответа (200):
+```json
+[
+  {
+    "id": 110,
+    "name": "Комплект кронштейнов Г550*450",
+    "erpID": "110",
+    "description": null,
+    "materialIsMarkable": false,
+    "vendorCode": null,
+    "cost": 120,
+    "currency": {
+      "id": 1,
+      "asciiCode": "RUB",
+      "shortName": "руб."
+    },
+    "warehouse": {
+      "id": 1,
+      "name": "Основной склад",
+      "erpID": "WH-01",
+      "location": null
+    },
+    "importQuantity": 10,
+    "actualQuantity": 10,
+    "measurementUnit": {
+      "id": 796,
+      "name": "шт"
+    },
+    "task": null,
+    "taken": null,
+    "takenBy": null,
+    "sortOrder": 1
+  }
+]
+```
+## Негативные сценарии:
+- 204 NoContent: материалы по заданным фильтрам не найдены.
+- 206 PartialContent: возвращена часть списка (задан Range).
+- 401 Unauthorized: отсутствует или некорректен Bearer-токен.
+- 403 Forbidden: недостаточно прав `MaterialListForTenantMember`.
+
+### `HEAD /Materials`
+
+## Пример запроса:
+`HEAD /Materials?isDeleted=false&searchText=кронштейн`
+            
+## Пример успешного ответа (200):
+Пустое тело. Общее количество передаётся в заголовке `Content-Range`.
+            
+## Негативные сценарии:
+- 401 Unauthorized: отсутствует или некорректен Bearer-токен.
+- 403 Forbidden: недостаточно прав `MaterialList`.
+
+### `GET /Materials/v2`
+
+## Пример запроса:
+`GET /Materials/v2?isDeleted=false&isMarkable=true&searchText=кронштейн`
+            
+## Пример успешного ответа (200):
+```json
+{
+  "110": {
+    "id": 110,
+    "name": "Комплект кронштейнов Г550*450",
+    "erpID": "110",
+    "vendorCode": null,
+    "description": "Кронштейн для оборудования",
+    "isMarkable": false,
+    "measurementUnitID": 796,
+    "cost": 120,
+    "costCurrencyID": 1,
+    "purchaseCost": 150,
+    "purchaseCostCurrencyID": 1,
+    "deleted": null,
+    "measurementUnit": {
+      "id": 796,
+      "abbreviation": "шт",
+      "designation": "шт",
+      "name": "Штука"
+    },
+    "costCurrency": {
+      "id": 1,
+      "asciiCode": "RUB",
+      "shortName": "руб."
+    },
+    "purchaseCostCurrency": {
+      "id": 1,
+      "asciiCode": "RUB",
+      "shortName": "руб."
+    },
+    "sortOrder": 1
+  }
+}
+```
+## Негативные сценарии:
+- 204 NoContent: материалы по заданным фильтрам не найдены.
+- 206 PartialContent: возвращена часть списка (задан Range).
+- 401 Unauthorized: отсутствует или некорректен Bearer-токен.
+- 403 Forbidden: недостаточно прав `MaterialList`.
+
+### `GET /Materials/{id}`
+
+## Пример запроса:
+`GET /Materials/110`
+            
+## Пример успешного ответа (200):
+```json
+{
+  "id": 110,
+  "name": "Комплект кронштейнов Г550*450",
+  "erpID": "110",
+  "vendorCode": null,
+  "description": "Кронштейн для оборудования",
+  "isMarkable": false,
+  "measurementUnitID": 796,
+  "cost": 120,
+  "costCurrencyID": 1,
+  "purchaseCost": 150,
+  "purchaseCostCurrencyID": 1,
+  "deleted": null,
+  "measurementUnit": {
+    "id": 796,
+    "abbreviation": "шт",
+    "designation": "шт",
+    "name": "Штука"
+  },
+  "costCurrency": {
+    "id": 1,
+    "asciiCode": "RUB",
+    "shortName": "руб."
+  },
+  "purchaseCostCurrency": {
+    "id": 1,
+    "asciiCode": "RUB",
+    "shortName": "руб."
+  }
+}
+```
+## Негативные сценарии:
+- 204 NoContent: материал с указанным `id` не найден.
+- 401 Unauthorized: отсутствует или некорректен Bearer-токен.
+- 403 Forbidden: недостаточно прав `MaterialGet`.
+
+### `GET /Materials/{required}`
+
+## Пример запроса:
+`GET /Materials/required?hideZeroStock=true&warehouseID=1`
+            
+## Пример успешного ответа (200):
+```json
+[
+  {
+    "id": 110,
+    "name": "Комплект кронштейнов Г550*450",
+    "erpID": "110",
+    "description": null,
+    "materialIsMarkable": false,
+    "vendorCode": null,
+    "cost": 120,
+    "currency": {
+      "id": 1,
+      "asciiCode": "RUB",
+      "shortName": "руб."
+    },
+    "warehouse": {
+      "id": 1,
+      "name": "Основной склад",
+      "erpID": "WH-01",
+      "location": null
+    },
+    "importQuantity": 10,
+    "actualQuantity": 10,
+    "measurementUnit": {
+      "id": 796,
+      "name": "шт"
+    },
+    "sortOrder": 1
+  }
+]
+```
+## Негативные сценарии:
+- 204 NoContent: материалы по заданным фильтрам не найдены.
+- 206 PartialContent: возвращена часть списка (задан Range).
+- 401 Unauthorized: отсутствует или некорректен Bearer-токен.
+- 403 Forbidden: недостаточно прав `MaterialRequiredListForTenantMember`.
+
 ## Receipts
 
 ### `GET /Receipts`

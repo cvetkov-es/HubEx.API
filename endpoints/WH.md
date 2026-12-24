@@ -61,13 +61,13 @@ Base: `{BASE_URL}/WH`
   ← query: searchText?:str, orderBy?:int, sortDirection?:int, assetID?:int, taskTypeID?:int, workTypeID?:int, warehouseID?:int, consumedByUserID?:int, consumptionPeriodFrom?:datetime, consumptionPeriodTill?:datetime → map<ResultsMaterialConsumptionsMaterialInventoryResult>
 
 ## Materials
-- `GET /Materials` — Возвращает список материалов · paginated · коды: 200, 206
-  ← query: searchText?:str, orderBy?:int, sortDirection?:int, warehouseID?:int, inventoryDate?:datetime, materialID?:int, warehouseAssignedTo?:int → ResultsMaterialsListResult[]
-- `HEAD /Materials` — Методо получения общего количества материалов · paginated · коды: 200, 206
-  ← query: searchText?:str, isDeleted?:bool → map<ResultsMaterialsMaterialListResult>
-- `GET /Materials/v2` — Метод получения списка материалов · paginated · коды: 200, 206
+- `GET /Materials` — Получение списка материалов · paginated · коды: 200, 204, 206 · примеры
+  ← query: searchText?:str, orderBy?:int, sortDirection?:int, warehouseID?:int, inventoryDate?:datetime, materialID?:int, warehouseAssignedTo?:int, hideZeroStock?:bool → ResultsMaterialsListResult[]
+- `HEAD /Materials` — Получение общего количества материалов · paginated · коды: 200, 206 · примеры
+  ← query: searchText?:str, isDeleted?:bool
+- `GET /Materials/v2` — Получение списка материалов (v2) · paginated · коды: 200, 204, 206 · примеры
   ← query: searchText?:str, isDeleted?:bool, isMarkable?:bool → map<ResultsMaterialsMaterialListResult>
-- `GET /Materials/{id}` — Метод получения детальной информации о материале · коды: 200
+- `GET /Materials/{id}` — Получение детальной информации о материале · коды: 200, 204 · примеры
   ← path: id:int → ResultsMaterialsMaterialResult
 - `GET /Materials/{materialID}/attachment/{attachmentID}` — Метод получения прикрепленного к материалу файла вложения
 <param name="materialID">Идентификатор материала</param><param name="attachmentID">Идентификатор прикрепленного файла к договору</param><param name="thumbnailSize">Размер эскиза (будет возвращен ближайший больший эскиз из доступных)</param> · коды: 200, 500
@@ -79,8 +79,8 @@ Base: `{BASE_URL}/WH`
   ← path: materialID:int, attachmentID:int; query: thumbnailSize?:int, noRedirect?:bool
 - `GET /Materials/{materialID}/barcodes` — Возвращает список штрихкодов для материалов · коды: 200, 400
   ← path: materialID:int → map<ResultsMaterialBarcodesListResult[]>
-- `GET /Materials/{required}` — Возвращает список материалов · paginated · коды: 200, 206
-  ← path: required:str; query: searchText?:str, orderBy?:int, sortDirection?:int, warehouseID?:int, warehouseAssignedTo?:int, inventoryDate?:datetime → ResultsMaterialsListRequiredResult[]
+- `GET /Materials/{required}` — Получение списка материалов · paginated · коды: 200, 204, 206 · примеры
+  ← path: required:str; query: searchText?:str, orderBy?:int, sortDirection?:int, warehouseID?:int, warehouseAssignedTo?:int, inventoryDate?:datetime, hideZeroStock?:bool → ResultsMaterialsListRequiredResult[]
 
 ## NumberSequences
 - `GET /NumberSequences` — Возвращает список масок номеров складских документов · paginated · коды: 200, 206, 500

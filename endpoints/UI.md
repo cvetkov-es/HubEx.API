@@ -19,48 +19,48 @@ Base: `{BASE_URL}/UI`
 
 ## Components
 - `GET /Components` — Возвращает полный список компонентов · paginated · коды: 200, 204, 206 · примеры
-  → map<ResultsBaseComponentResult>
+  → map<ComponentResult>
 
 ## Filters
 - `GET /Filters` — Получение списка избранных фильтров пользователя · paginated · коды: 200, 204, 206 · примеры
-  ← query: applicationID?:int, resource?:str, applicationID?:int, resource?:str → EntitiesUIUserFilterFavouriteEntity[]
+  ← query: applicationID?:int, resource?:str, applicationID?:int, resource?:str → UserFilterFavouriteEntity[]
 
 ## LayoutTemplates
 - `GET /LayoutTemplates` — Получить список представлений · коды: 200, 204 · примеры
-  ← query: taskTypeID?:int[], isDefault?:bool, taskTypeID?:int, isDefault?:bool → ApiDtoLayoutTemplateDto[]
+  ← query: taskTypeID?:int[], isDefault?:bool, taskTypeID?:int, isDefault?:bool → LayoutTemplateDto[]
   Список возвращается с полным набором атрибутов представления.
 - `GET /LayoutTemplates/bytype/{id}` — Получить представление по типу заявки · коды: 200, 404 · примеры
-  ← path: id:int → ApiDtoLayoutTemplateDto
+  ← path: id:int → LayoutTemplateDto
   Возвращает первое подходящее представление для типа заявки или дефолтное.
 - `GET /LayoutTemplates/default` — Возвращает шаблон по умолчанию · коды: 200, 409 · примеры
-  → ApiDtoLayoutTemplateDto
+  → LayoutTemplateDto
 - `GET /LayoutTemplates/{id}` — Получить конкретное представление · коды: 200, 404 · примеры
-  ← path: id:int → ApiDtoLayoutTemplateDto
+  ← path: id:int → LayoutTemplateDto
 - `GET /LayoutTemplates/{id}/Attributes` — Полный список доступных атрибутов системы с указанием использования в шаблоне · коды: 200, 204, 404 · примеры
-  ← path: id:int → ApiDtoAttributeDto[]
+  ← path: id:int → AttributeDto[]
   Возвращает полный список доступных дополнительных полей с указанием того, были ли они перемещены пользователем в данном шаблоне.
 - `GET /LayoutTemplates/{id}/Components` — Полный список доступных компонентов системы с указанием использования в шаблоне · коды: 200, 204, 404 · примеры
-  ← path: id:int → ApiDtoComponentDto[]
+  ← path: id:int → ComponentDto[]
   Возвращает полный список доступных полей системы с указанием того, были ли они перемещены пользователем в данном шаблоне.
 - `GET /LayoutTemplates/{id}/taskTypes` — Получить список типов задач представления · коды: 200, 204, 404 · примеры
-  ← path: id:int → ApiDtoLayoutTaskTypeDto[]
+  ← path: id:int → LayoutTaskTypeDto[]
 
 ## Resources
 - `GET /Resources` — Возвращает список ресурсов · paginated · коды: 200, 204, 206 · примеры
-  → map<IdCodeNameResultOfByte>
+  ← query: isDeleted?:bool → map<IdCodeNameResultOfInt>
 
 ## SubsystemView
 - `GET /SubsystemView` — Получение списка форм всех подсистем · коды: 200, 204, 500 · примеры
-  → ProjectionsUISubsystemViewProjection[]
+  → SubsystemViewProjection[]
 - `GET /SubsystemView/{subsystemID}` — Получение списка форм подсистемы по идентификатору · коды: 200, 204, 404, 500 · примеры
-  ← path: subsystemID:int → ProjectionsUISubsystemViewProjection[]
+  ← path: subsystemID:int → SubsystemViewProjection[]
 
 ## TaskViewTemplate
 - `GET /TaskViewTemplate` — Получение списка шаблонов формы заявки · paginated · коды: 200, 204, 206 · примеры
-  → map<ResultsTaskViewTemplatesTaskViewTemplateResult>
+  → map<TaskViewTemplateResult>
 
 ## UserViews
 - `GET /UserViews/Users/{id}` — Получение списка шаблонов пользователя · коды: 200, 204, 404, 500 · примеры
-  ← path: id:int → ProjectionsUITaskViewProjection[]
+  ← path: id:int → TaskViewProjection[]
 - `GET /UserViews/Users/{userID}/Applications/{applicationID}/{code}` — Получение шаблона пользователя · коды: 200, 204, 404, 500 · примеры
-  ← path: userID:int, applicationID:int, code:str → ProjectionsUITaskViewProjection
+  ← path: userID:int, applicationID:int, code:str → TaskViewProjection
