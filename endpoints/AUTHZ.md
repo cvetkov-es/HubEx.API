@@ -33,9 +33,9 @@ Base: `{BASE_URL}/AUTHZ`
   При заголовке `X-Use-Cookie: true` refresh-токен записывается в HttpOnly-cookie, тело ответа пустое.
 
 ## ServiceTokens
-- `POST /ServiceTokens` — Генерирует сервисные токены для указанных членов тенанта. · коды: 201, 204 · примеры
+- `POST /ServiceTokens` — Генерирует сервисные токены для указанных членов тенанта. · права: ServiceTokenAdd · коды: 201, 204 · примеры
   ← body: int[] → PostResult[]
-- `DELETE /ServiceTokens` — Удаляет сервисные токены указанных членов тенанта. · коды: 202 · примеры
+- `DELETE /ServiceTokens` — Удаляет сервисные токены указанных членов тенанта. · права: ServiceTokenRemove · коды: 202 · примеры
   ← body: int[]
 
 ## Tokens

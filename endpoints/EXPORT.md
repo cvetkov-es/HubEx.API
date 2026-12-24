@@ -8,12 +8,13 @@ Base: `{BASE_URL}/EXPORT`
 
 **Оглавление**
 
-- Assets — строки 18–24
-- Companies — строки 26–28
-- MaterialConsumption — строки 30–32
-- Materials — строки 34–38
-- Tasks — строки 40–52
-- Users — строки 54–56
+- Assets — строки 19–25
+- Companies — строки 27–29
+- Export — строки 31–39
+- MaterialConsumption — строки 41–43
+- Materials — строки 45–49
+- Tasks — строки 51–65
+- Users — строки 67–69
 
 ## Assets
 - `GET /Assets` — Экспортирует список объектов с учетом указанных фильтров · коды: 200 · примеры
@@ -26,6 +27,16 @@ Base: `{BASE_URL}/EXPORT`
 ## Companies
 - `GET /Companies` — Экспортирует список компаний с учетом указанных фильтров · коды: 200 · примеры
   ← query: searchText?:str, noData?:bool, erpID?:str
+
+## Export
+- `GET /Export/archives/{downloadToken}` — Скачивает готовый архив экспорта по подписанному токену из `publicUrl`. · коды: 200, 404, 502 · примеры
+  ← path: downloadToken:str
+- `GET /Export/requests` — Возвращает список асинхронных запросов экспорта текущего пользователя. · paginated · коды: 200, 204, 206 · примеры
+  ← query: status?:int → ExportRequestStatusResult[]
+- `GET /Export/requests/{requestId}` — Возвращает статус асинхронного запроса экспорта. · коды: 200, 204 · примеры
+  ← path: requestId:int → ExportRequestStatusResult
+- `DELETE /Export/requests/{requestId}` — Отменяет асинхронный запрос экспорта, если он ещё не начал выполняться. · коды: 200, 204, 409 · примеры
+  ← path: requestId:int → ExportRequestStatusResult
 
 ## MaterialConsumption
 - `GET /MaterialConsumption` — Экспортирует список расходов материалов · коды: 200 · примеры
@@ -40,6 +51,8 @@ Base: `{BASE_URL}/EXPORT`
 ## Tasks
 - `GET /Tasks` — Экспортирует список заявок с учетом указанных фильтров · коды: 200 · примеры
   ← query: searchText?:str, requestedBy?:int, assignedTo?:int, approvalWith?:int, escalatedTo?:int, assetID?:int, startWithAssetID?:int, taskID?:int, taskNumber?:str, taskTypeID?:int, workTypeID?:int, taskStageID?:int, taskStatusID?:int, creationFrom?:datetime, creationTill?:datetime, assignationFrom?:datetime, assignationTill?:datetime, completionFrom?:datetime, completionTill?:datetime, closingFrom?:datetime, closingTill?:datetime, deadlineFrom?:datetime, deadlineTill?:datetime, isClosed?:bool, isFavourite?:bool, isCompleted?:bool, isAssigned?:bool, isDeleted?:bool, isOutdated?:bool, companyID?:int, contractID?:int, criticalityID?:int, orderBy?:int, sortDirection?:int, pointNorthEast?:str, pointSouthWest?:str, pointCenter?:str, radius?:float, geoHash?:str, noData?:bool, erpID?:str
+- `POST /Tasks/attachments/v3.0` — Создаёт batch-запрос на асинхронный экспорт вложений заявок. · коды: 202, 400, 409, 500 · примеры
+  ← body: TaskAttachmentsExportJobPayload → BatchRequestResult
 - `GET /Tasks/extended` — Экспортирует расширенный список заявок с учетом указанных фильтров · коды: 200, 500 · примеры
   ← query: include?:str[], searchText?:str, hideEmptyColumns?:bool, requestedBy?:int, assignedTo?:int, approvalWith?:int, escalatedTo?:int, assetID?:int, startWithAssetID?:int, taskID?:int, taskNumber?:str, taskTypeID?:int, workTypeID?:int, taskStageID?:int, taskStatusID?:int, creationFrom?:datetime, creationTill?:datetime, assignationFrom?:datetime, assignationTill?:datetime, completionFrom?:datetime, completionTill?:datetime, closingFrom?:datetime, closingTill?:datetime, deadlineFrom?:datetime, deadlineTill?:datetime, isClosed?:bool, isFavourite?:bool, isCompleted?:bool, isAssigned?:bool, isDeleted?:bool, isOutdated?:bool, companyID?:int, contractID?:int, criticalityID?:int, orderBy?:int, sortDirection?:int, pointNorthEast?:str, pointSouthWest?:str, pointCenter?:str, radius?:float, geoHash?:str, noData?:bool, erpID?:str
 - `GET /Tasks/extended/V2` — Экспортирует расширенный список заявок с учетом указанных фильтров (версия 2.0 с постраничной загрузкой) · коды: 200, 500 · примеры

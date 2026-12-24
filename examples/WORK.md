@@ -48,7 +48,7 @@
             
 ## Негативные сценарии:
 - 400 BadRequest: заголовок `X-Concurrency-Stamp` передан, но пустой, длиннее 255 символов или не является Guid.
-- 409 Conflict: повтор запроса с тем же `X-Concurrency-Stamp`.
+- 409 Conflict: ErrorModel из процедуры добавления. Отдельно повтор запроса с тем же `X-Concurrency-Stamp`, тело — сохранённый ответ.
 - 200 OK: конфликт идемпотентности при заголовке `X-Suppress-Conflict: true`.
 - 401 Unauthorized: отсутствует или некорректен Bearer-токен.
 - 403 Forbidden: недостаточно прав `CompletedWorkAdd`.
@@ -140,8 +140,7 @@
             
 ## Негативные сценарии:
 - 400 BadRequest: тело запроса отсутствует или заголовок `X-Concurrency-Stamp` передан, но пустой, длиннее 255 символов или не является Guid.
-- 409 Conflict: повтор запроса с тем же `X-Concurrency-Stamp`.
-- 422 UnprocessableEntity: замечания санитайзера текста/HTML в теле заявки.
+- 409 Conflict: InconsistentData или ошибка конкуренции при создании заявки. Отдельно повтор запроса с тем же `X-Concurrency-Stamp`, тело — сохранённый ответ.
 - 401 Unauthorized: отсутствует или некорректен Bearer-токен.
 - 403 Forbidden: недостаточно прав `TaskAdd`.
 

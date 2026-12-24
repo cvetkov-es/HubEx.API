@@ -94,31 +94,31 @@ Base: `{BASE_URL}/WH`
   ← query: searchText?:str, orderBy?:int, sortDirection?:int, assetID?:int, taskTypeID?:int, workTypeID?:int, warehouseID?:int, consumedByUserID?:int, consumptionPeriodFrom?:datetime, consumptionPeriodTill?:datetime → map<ResultsMaterialConsumptionsMaterialInventoryResult>
 
 ## Materials
-- `GET /Materials` — Возвращает список материалов · paginated · коды: 200, 206
-  ← query: searchText?:str, orderBy?:int, sortDirection?:int, warehouseID?:int, inventoryDate?:datetime, materialID?:int, warehouseAssignedTo?:int → ResultsMaterialsListResult[]
-- `POST /Materials` — Метод для создания материалов · коды: 201
+- `GET /Materials` — Получение списка материалов · paginated · коды: 200, 204, 206 · примеры
+  ← query: searchText?:str, orderBy?:int, sortDirection?:int, warehouseID?:int, inventoryDate?:datetime, materialID?:int, warehouseAssignedTo?:int, hideZeroStock?:bool → ResultsMaterialsListResult[]
+- `POST /Materials` — Создание материалов · коды: 201 · примеры
   ← body: WHMaterialAddData[] → int[]
-- `PUT /Materials` — Метод изменения материалов · коды: 202
+- `PUT /Materials` — Изменение материалов · коды: 202 · примеры
   ← body: WHMaterialUpdateData[]
-- `DELETE /Materials` — Метод для удаления материалов · коды: 202
+- `DELETE /Materials` — Удаление материалов · коды: 202 · примеры
   ← body: int[]
-- `HEAD /Materials` — Методо получения общего количества материалов · paginated · коды: 200, 206
-  ← query: searchText?:str, isDeleted?:bool → map<ResultsMaterialsMaterialListResult>
+- `HEAD /Materials` — Получение общего количества материалов · paginated · коды: 200, 206 · примеры
+  ← query: searchText?:str, isDeleted?:bool
 - `POST /Materials/barcodes` — Добавляет штрихкоды к материалам · коды: 201, 409
   ← body: WHMaterialBarcodeAddData[] → ResultsMaterialBarcodesPostResult
 - `PUT /Materials/barcodes` — Изменяет штрихкоды у материалов · коды: 202, 409
   ← body: WHMaterialBarcodeUpdateData[]
 - `DELETE /Materials/barcodes` — Удаляет штрихкоды у материалов · коды: 202, 409
   ← body: MaterialActionDataOfShort[]
-- `PUT /Materials/restore` — Метод для восстановления материалов из удаленных · коды: 202
+- `PUT /Materials/restore` — Восстановление материалов из удалённых · коды: 202 · примеры
   ← body: int[]
-- `GET /Materials/v2` — Метод получения списка материалов · paginated · коды: 200, 206
+- `GET /Materials/v2` — Получение списка материалов (v2) · paginated · коды: 200, 204, 206 · примеры
   ← query: searchText?:str, isDeleted?:bool, isMarkable?:bool → map<ResultsMaterialsMaterialListResult>
-- `GET /Materials/{id}` — Метод получения детальной информации о материале · коды: 200
+- `GET /Materials/{id}` — Получение детальной информации о материале · коды: 200, 204 · примеры
   ← path: id:int → ResultsMaterialsMaterialResult
-- `DELETE /Materials/{id}` — Метод для удаления материала · коды: 202, 409
+- `DELETE /Materials/{id}` — Удаление материала · коды: 202, 409 · примеры
   ← path: id:int
-- `PUT /Materials/{id}/restore` — Метод для восстановления материала из удаленных · paginated · коды: 202, 206, 409
+- `PUT /Materials/{id}/restore` — Восстановление материала из удалённых · paginated · коды: 202, 206, 409 · примеры
   ← path: id:int
 - `GET /Materials/{materialID}/attachment/{attachmentID}` — Метод получения прикрепленного к материалу файла вложения
 <param name="materialID">Идентификатор материала</param><param name="attachmentID">Идентификатор прикрепленного файла к договору</param><param name="thumbnailSize">Размер эскиза (будет возвращен ближайший больший эскиз из доступных)</param> · коды: 200, 500
@@ -142,8 +142,8 @@ Base: `{BASE_URL}/WH`
   ← path: materialID:int → map<ResultsMaterialBarcodesListResult[]>
 - `DELETE /Materials/{materialID}/barcodes/{barcodeID}` — Удаляет штрихкоды у материала · коды: 202, 409
   ← path: materialID:int, barcodeID:int
-- `GET /Materials/{required}` — Возвращает список материалов · paginated · коды: 200, 206
-  ← path: required:str; query: searchText?:str, orderBy?:int, sortDirection?:int, warehouseID?:int, warehouseAssignedTo?:int, inventoryDate?:datetime → ResultsMaterialsListRequiredResult[]
+- `GET /Materials/{required}` — Получение списка материалов · paginated · коды: 200, 204, 206 · примеры
+  ← path: required:str; query: searchText?:str, orderBy?:int, sortDirection?:int, warehouseID?:int, warehouseAssignedTo?:int, inventoryDate?:datetime, hideZeroStock?:bool → ResultsMaterialsListRequiredResult[]
 
 ## NumberSequences
 - `GET /NumberSequences` — Возвращает список масок номеров складских документов · paginated · коды: 200, 206, 500
